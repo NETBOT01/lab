@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Lab — Code workspace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="d3c9f331-fb7f-48fb-8681-f6d1a0260da8"></script>
+<script src="51bf554e-2012-435e-9704-49e0a0bdc70e"></script>
+<script src="lab-dash.js"></script>
+<script src="lab-md.js"></script>
+<script src="762ae1ea-25c1-4c04-8a1d-0e6bf3ac731e"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("13bcdd65-08f4-4330-a53b-b5f11055219c") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("b5f1ba26-d7e6-43b9-930d-32b0f20c9d1e") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("5afe38bd-b93f-4f8b-abdc-e87b60822d8d") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("14825087-9511-4141-91ee-99f9a55fd97c") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("b64651bb-3cbf-4489-86bc-22ae0b145468") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("01510cfa-51d5-494a-b70e-f29a3dc9983b") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("978e2074-1ef1-4aa0-96fa-48dd800eb15e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("13bcdd65-08f4-4330-a53b-b5f11055219c") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("b5f1ba26-d7e6-43b9-930d-32b0f20c9d1e") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("5afe38bd-b93f-4f8b-abdc-e87b60822d8d") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("14825087-9511-4141-91ee-99f9a55fd97c") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("b64651bb-3cbf-4489-86bc-22ae0b145468") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("01510cfa-51d5-494a-b70e-f29a3dc9983b") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("978e2074-1ef1-4aa0-96fa-48dd800eb15e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("13bcdd65-08f4-4330-a53b-b5f11055219c") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("b5f1ba26-d7e6-43b9-930d-32b0f20c9d1e") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("5afe38bd-b93f-4f8b-abdc-e87b60822d8d") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("14825087-9511-4141-91ee-99f9a55fd97c") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("b64651bb-3cbf-4489-86bc-22ae0b145468") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("01510cfa-51d5-494a-b70e-f29a3dc9983b") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("978e2074-1ef1-4aa0-96fa-48dd800eb15e") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("f51d3fb3-d102-4fdb-9f8c-8b64288f291d") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("dab02cd6-4568-47b3-ba75-e5880d96b8bc") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("31e823e2-ccbd-4f23-873e-14cf7d537148") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("f592a6f1-7b30-414a-abdc-8520ccddc5a2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("98be7a91-1164-416f-9e1e-c6182de836a2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("2ab2ae1a-1e17-449f-926f-4977f080c051") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("4c138be3-09d4-41d7-97a9-c5a4a97d8b9e") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("1b1f2ff1-6d36-4a2f-b2f3-9fdd972df49b") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("8113631b-c30d-4423-844c-209d9946e1ab") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("4c138be3-09d4-41d7-97a9-c5a4a97d8b9e") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("1b1f2ff1-6d36-4a2f-b2f3-9fdd972df49b") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("8113631b-c30d-4423-844c-209d9946e1ab") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("4c138be3-09d4-41d7-97a9-c5a4a97d8b9e") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("1b1f2ff1-6d36-4a2f-b2f3-9fdd972df49b") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("8113631b-c30d-4423-844c-209d9946e1ab") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+body{margin:0;background:#F3F2EE}
+a{color:#2F5BFF}a:hover{color:#1C3FCC}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+@media (max-width:420px){.lab-hist-label{display:none}}
+@media (min-width:700px){
+.lab-root{max-width:860px!important}
+.lab-head{padding:28px 32px 14px!important}
+.lab-nav{margin:0 -32px!important;padding:0 32px!important}
+.lab-main{padding:8px 32px 28px!important}
+}
+@media (min-width:1024px){
+body{background:#ECEAE3}
+.lab-root{max-width:min(1680px,calc(100vw - 48px))!important}
+.lab-main{padding-bottom:132px!important}
+.lab-chat{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(900px,calc(100vw - 48px));border-radius:22px!important;box-shadow:0 18px 50px rgba(21,22,26,.22),0 0 0 1px #E3E1DA!important;z-index:30}
+.lab-chat-body{height:min(440px,55vh)!important}
+.lab-stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))!important}
+}
+</style>
+</helmet>
+<div class="lab-root" style="width: 100%; max-width: 430px; margin: 0 auto; height: 100dvh; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #F3F2EE; color: #15161A; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
+
+  <header class="lab-head" style="padding: 24px 20px 12px; display: flex; flex-direction: column; gap: 14px; background-image: radial-gradient(#D9D6CC 1px, transparent 1px); background-size: 14px 14px; flex-shrink: 0">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div style="width: 36px; height: 36px; border-radius: 10px; background: #15161A; display: flex; align-items: center; justify-content: center">
+          <svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"></path><path d="M7 15h10"></path></svg>
+        </div>
+        <div style="display: flex; flex-direction: column">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #5E6068">LAB · LIVE REPO</span>
+          <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">{{repoName}}</h1>
+        </div>
+      </div>
+      <span style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E1DA; font-family: 'JetBrains Mono', monospace; font-size: 12px; white-space: nowrap; flex-shrink: 0">
+        <svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#15161A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="8" r="2.5"></circle><path d="M6 8.5v7M18 10.5c0 4-6 3-11 5.5"></path></svg>{{branch}}</span>
+    </div>
+    <nav class="lab-nav" aria-label="Pages" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+        <span style="flex-shrink: 0; display: flex; align-items: center; height: 36px; box-sizing: border-box; border-radius: 18px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}">
+          <sc-if value="{{t.isRenaming}}" hint-placeholder-val="{{ false }}">
+            <input id="lab-rename" value="{{renameDraft}}" sc-camel-on-change="{{onRenameDraft}}" sc-camel-on-key-down="{{onRenameKey}}" sc-camel-on-blur="{{saveRename}}" aria-label="New name for this page" maxlength="60" style="height: 30px; width: {{renameWidth}}; margin: 0 4px 0 6px; padding: 0 8px; border-radius: 15px; border: none; outline: 2px solid #2F5BFF; background: #FFFFFF; color: #15161A; font-size: 13px; font-weight: 500; box-sizing: border-box">
+          </sc-if>
+          <sc-if value="{{t.notRenaming}}" hint-placeholder-val="{{ true }}">
+          <button sc-camel-on-click="{{t.go}}" sc-camel-on-double-click="{{t.rename}}" title="{{t.hint}}" style="height: 34px; padding: 0 {{t.padRight}} 0 14px; border: none; border-radius: 18px; background: transparent; color: inherit; font-size: 13px; font-weight: 500; white-space: nowrap">{{t.label}}</button>
+          </sc-if>
+          <sc-if value="{{t.canDelete}}" hint-placeholder-val="{{ false }}">
+            <button sc-camel-on-click="{{t.del}}" aria-label="{{t.delLabel}}" title="{{t.delLabel}}" style="width: 26px; height: 26px; margin-right: 5px; border-radius: 13px; border: none; background: {{t.xBg}}; color: inherit; opacity: 0.7; font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center">×</button>
+          </sc-if>
+        </span>
+      </sc-for>
+      <button sc-camel-on-click="{{newPage}}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 18px; border: 1px dashed #8A8C93; background: transparent; font-size: 13px; font-weight: 500; color: #3F4148; display: flex; align-items: center; gap: 6px; white-space: nowrap">
+        <svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New page</button>
+      <sc-for list="{{restoreTabs}}" as="r" hint-placeholder-count="0">
+        <button sc-camel-on-click="{{r.go}}" title="Bring this page back" style="flex-shrink: 0; height: 36px; padding: 0 12px; border-radius: 18px; border: 1px dashed #B5B2A8; background: transparent; font-size: 13px; color: #5E6068; white-space: nowrap">+ {{r.label}}</button>
+      </sc-for>
+    </nav>
+  </header>
+
+  <main class="lab-main" style="flex: 1; overflow-y: auto; padding: 8px 20px 24px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">{{pageTitle}}</h2>
+      <div style="display: flex; align-items: center; gap: 8px; margin-left: auto">
+      <sc-if value="{{canDelete}}" hint-placeholder-val="{{ false }}">
+        <button sc-camel-on-click="{{deletePage}}" aria-label="Delete this page" title="Delete this page" style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #F2C9B0; background: #FFFFFF; color: #B4470A; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px">
+          <svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#B4470A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path></svg>Delete</button>
+      </sc-if>
+      <button sc-camel-on-click="{{editPage}}" style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #E3E1DA; background: #FFFFFF; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px">
+        <svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#2F5BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"></path></svg>Edit with Lab</button>
+      </div>
+    </div>
+
+    <!-- DETAILS: real facts read from the repo by the bridge -->
+    <sc-if value="{{isDetails}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 12px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">{{dFiles}}</div><div style="font-size: 12px; color: #5E6068">files</div></div>
+          <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 12px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">{{dLines}}</div><div style="font-size: 12px; color: #5E6068">lines of code</div></div>
+          <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 12px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">{{dTests}}</div><div style="font-size: 12px; color: #5E6068">test files</div></div>
+        </div>
+        <section style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+          <h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #5E6068; font-weight: 500">LANGUAGES</h3>
+          <div style="display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: #ECEAE3">
+            <sc-for list="{{dLangs}}" as="l" hint-placeholder-count="3"><div style="width: {{l.width}}; background: {{l.color}}"></div></sc-for>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #3F4148">
+            <sc-for list="{{dLangs}}" as="l" hint-placeholder-count="3"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{l.color}}"></span>{{l.label}}</span></sc-for>
+          </div>
+        </section>
+        <section style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+          <h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #5E6068; font-weight: 500">DEPENDENCIES</h3>
+          <sc-if value="{{dNoDeps}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #5E6068">None declared in package.json.</span></sc-if>
+          <sc-for list="{{dDeps}}" as="d" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px"><span style="overflow-wrap: anywhere">{{d.name}}</span><span style="color: #5E6068">{{d.version}}</span></div>
+          </sc-for>
+        </section>
+        <section style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; gap: 12px">
+          <h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #5E6068; font-weight: 500">{{dChangesTitle}}</h3>
+          <sc-for list="{{dChanges}}" as="c" hint-placeholder-count="3">
+            <div style="display: flex; gap: 10px; font-size: 14px"><sc-if value="{{c.hasId}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2F5BFF; padding-top: 2px">{{c.id}}</span></sc-if><span style="flex: 1; overflow-wrap: anywhere">{{c.text}}</span><span style="font-size: 12px; color: #5E6068">{{c.when}}</span></div>
+          </sc-for>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showBuild}}" hint-placeholder-val="{{ false }}">
+      <div style="border: 1.5px dashed #B5B2A8; border-radius: 16px; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+        <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">No architecture map yet</p>
+        <p style="margin: 0; font-size: 14px; color: #5E6068; line-height: 1.5">Lab can read the code and lay out the parts and how they connect.</p>
+        <button sc-camel-on-click="{{build}}" style="height: 44px; padding: 0 18px; border-radius: 22px; border: none; background: {{accent}}; color: #FFFFFF; font-size: 14px; font-weight: 600">Map the architecture</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{isBlank}}" hint-placeholder-val="{{ false }}">
+      <div style="border: 1.5px dashed #B5B2A8; border-radius: 16px; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+        <svg width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8A8C93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"></path><path d="M14 3v6h6"></path></svg>
+        <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Blank page</p>
+        <p style="margin: 0; font-size: 14px; color: #5E6068; line-height: 1.5">Tell Lab what this page should show in the chat below. This chat belongs to this page only.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{hasDash}}" hint-placeholder-val="{{ false }}">
+      <div id="lab-dash"></div>
+    </sc-if>
+    <sc-if value="{{isGeneric}}" hint-placeholder-val="{{ false }}">
+      <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 16px; font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; color: {{pageBodyColor}}">{{pageBody}}</div>
+    </sc-if>
+  </main>
+
+  <section class="lab-chat" aria-label="Ask Lab" style="flex-shrink: 0; background: #FFFFFF; border-radius: 20px 20px 0 0; box-shadow: 0 -6px 24px rgba(21,22,26,0.10); display: flex; flex-direction: column">
+    <sc-if value="{{chatOpen}}" hint-placeholder-val="{{ false }}">
+      <div class="lab-chat-body" style="height: 330px; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 4px 16px">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <div style="width: 28px; height: 28px; border-radius: 8px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"></path></svg></div>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700">Ask Lab</span>
+            <span style="max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #5E6068; background: #F3F2EE; padding: 4px 8px; border-radius: 10px; font-family: 'JetBrains Mono', monospace">{{tmuxName}}</span>
+          </div>
+          <button sc-camel-on-click="{{collapse}}" class="lab-collapse" aria-label="Minimise chat" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#15161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        </div>
+        <div id="lab-scroll" style="flex: 1; overflow-y: auto; padding: 4px 16px 10px; display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{msgs}}" as="m" hint-placeholder-count="2">
+            <sc-if value="{{m.isBot}}" hint-placeholder-val="{{ true }}">
+              <div style="align-self: flex-start; max-width: 88%; display: flex; flex-direction: column; gap: 8px">
+                <div style="background: #F3F2EE; border-radius: 4px 16px 16px 16px; padding: 10px 14px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere">{{m.text}}</div>
+                <sc-if value="{{m.showImplement}}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; gap: 8px">
+                    <button sc-camel-on-click="{{implement}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: none; background: {{accent}}; color: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"></path></svg>Implement change</button>
+                    <button sc-camel-on-click="{{discard}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #D6D3CA; background: #FFFFFF; font-size: 13px; font-weight: 500">Discard</button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{m.hasGo}}" hint-placeholder-val="{{ false }}">
+                  <button sc-camel-on-click="{{m.act}}" style="align-self: flex-start; height: 40px; padding: 0 14px; border-radius: 20px; border: none; background: #15161A; color: #FFFFFF; font-size: 13px; font-weight: 600">{{m.actionLabel}}</button>
+                </sc-if>
+              </div>
+            </sc-if>
+            <sc-if value="{{m.isPrompt}}" hint-placeholder-val="{{ false }}">
+              <div style="align-self: flex-start; max-width: 92%; display: flex; flex-direction: column; gap: 8px">
+                <div style="background: #E6ECFF; border: 1px solid #B9C8FF; border-radius: 4px 16px 16px 16px; padding: 10px 14px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere">{{m.text}}</div>
+                <div style="display: flex; gap: 8px">
+                  <button sc-camel-on-click="{{m.yes}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: none; background: {{accent}}; color: #FFFFFF; font-size: 13px; font-weight: 600">Yes, continue</button>
+                  <button sc-camel-on-click="{{m.no}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #D6D3CA; background: #FFFFFF; font-size: 13px; font-weight: 500">No</button>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{m.isMe}}" hint-placeholder-val="{{ false }}">
+              <div style="align-self: flex-end; max-width: 80%; background: {{accent}}; color: #FFFFFF; border-radius: 16px 4px 16px 16px; padding: 10px 14px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere">{{m.text}}</div>
+            </sc-if>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 2px">
+          <sc-for list="{{suggestions}}" as="g" hint-placeholder-count="3">
+            <button sc-camel-on-click="{{g.send}}" style="flex-shrink: 0; height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #D6D3CA; background: #F7F6F2; font-size: 13px; white-space: nowrap">{{g.text}}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{showPeek}}" hint-placeholder-val="{{ false }}">
+      <button sc-camel-on-click="{{toggleHistory}}" style="margin: 10px 16px 0; padding: 8px 12px; border-radius: 12px; border: 1px solid #E3E1DA; background: #F7F6F2; display: flex; align-items: center; gap: 8px; text-align: left; font-size: 13px; color: #3F4148; min-width: 0">
+        <span style="width: 8px; height: 8px; border-radius: 4px; flex-shrink: 0; background: {{peekDot}}"></span>
+        <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{peekText}}</span>
+        <span style="flex-shrink: 0; font-size: 12px; color: #2F5BFF; font-weight: 600">Show chat</span>
+      </button>
+    </sc-if>
+    <div style="padding: 10px 16px 20px; display: flex; align-items: center; gap: 8px">
+      <sc-if value="{{canPick}}" hint-placeholder-val="{{ false }}">
+        <button sc-camel-on-click="{{pickPart}}" aria-label="Comment on a part of the page" title="Comment on a part of the page" style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 24px; border: 1px solid #D6D3CA; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">💬</button>
+      </sc-if>
+      <label for="lab-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask Lab to create or update a page</label>
+      <input id="lab-ask" value="{{draft}}" sc-camel-on-change="{{onDraft}}" sc-camel-on-key-down="{{onKey}}" placeholder="Ask Lab to create or update a page…" style="flex: 1; height: 48px; border-radius: 24px; border: 1px solid #D6D3CA; background: #F7F6F2; padding: 0 16px; font-size: 14px; box-sizing: border-box; outline-color: #2F5BFF">
+      <button sc-camel-on-click="{{send}}" aria-label="Send" style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 24px; border: none; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+      <button sc-camel-on-click="{{toggleHistory}}" aria-label="{{historyLabel}}" title="{{historyLabel}}" aria-pressed="{{chatOpenStr}}" style="height: 48px; flex-shrink: 0; padding: 0 14px; border-radius: 24px; border: 1px solid {{historyBorder}}; background: {{historyBg}}; color: {{historyFg}}; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"></path></svg><span class="lab-hist-label">{{historyShort}}</span></button>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#2F5BFF&quot;,&quot;options&quot;:[&quot;#2F5BFF&quot;,&quot;#15161A&quot;,&quot;#FF7A1A&quot;,&quot;#1F7A4D&quot;]},&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;arch&quot;,&quot;details&quot;,&quot;chat&quot;,&quot;implemented&quot;,&quot;blank&quot;,&quot;created&quot;],&quot;default&quot;:&quot;arch&quot;},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // Each page key (arch, details, p1, p2 …) owns one tmux session on the bridge: lab-<key>.
+    this.state = { screen: 'arch', pages: [], draft: '', chatOpen: false, chats: {}, repo: '…', branch: '…', online: true, details: null, docs: {} };
+  }
+  componentDidMount() {
+    var self = this, mq = window.matchMedia('(min-width: 1024px)');
+    this._mq = function () { if (!self._dead && self.state.wide !== mq.matches) { self.setState({ wide: mq.matches }); self.toBottom(); } };
+    if (mq.addEventListener) mq.addEventListener('change', this._mq); else mq.addListener(this._mq);
+    this.state.wide = mq.matches;
+    this.boot();
+  }
+  componentWillUnmount() { this._dead = true; if (this._t) clearTimeout(this._t); }
+
+  api(method, url, body) {
+    var self = this;
+    var headers = { 'content-type': 'application/json' };
+    return fetch(url, { method: method, headers: headers, credentials: 'same-origin', body: method === 'GET' ? undefined : JSON.stringify(body || {}) }).then(function (r) {
+      if (r.status === 401 && !self._dead) { self._dead = true; location.reload(); } // back to the code screen
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  boot() {
+    var self = this;
+    this.api('GET', '/api/state').then(function (d) {
+      var hidden = {};
+      d.pages.forEach(function (p) { if (p.hidden) hidden[p.key] = true; });
+      var pages = d.pages.filter(function (p) { return p.key !== 'arch' && p.key !== 'details'; });
+      var names = {}; d.pages.forEach(function (p) { if (p.key === 'arch' || p.key === 'details') names[p.key] = p.title; });
+      var st = { repo: d.repo, branch: d.branch, online: true, pages: pages, hidden: hidden, names: names };
+      if (hidden[self.state.screen]) st.screen = self.firstVisible(hidden, pages);
+      self.setState(st);
+    }).catch(function () { self.setState({ online: false }); }).then(function () { self.loop(); });
+    this.loadDetails();
+  }
+  loadDetails() {
+    var self = this;
+    this.api('GET', '/api/details').then(function (d) { self.setState({ details: d }); }).catch(function () {});
+  }
+  loop() {
+    var self = this;
+    if (this._dead) return;
+    var key = this.state.screen;
+    var next = function () {
+      var c = self.state.chats[self.state.screen];
+      self._t = setTimeout(function () { self.loop(); }, c && c.busy ? 800 : 1500);
+    };
+    if (document.hidden) return next();
+    this.poll(key).then(next, next);
+  }
+  poll(key) {
+    var self = this;
+    return this.api('GET', '/api/pages/' + key + '/chat').then(function (d) {
+      var prev = self.state.chats[key];
+      if (self._local && self._local.key === key) {
+        // keep showing a just-typed message until the bridge has it
+        if (d.messages.length >= self._local.count || Date.now() - self._local.at > 8000) self._local = null;
+        else return;
+      }
+      var known = self.state.docs[key];
+      if (d.pageV && (!known || known.count !== d.pageV)) self.loadPage(key);
+      if (prev && JSON.stringify(prev) === JSON.stringify(d) && self.state.online) return;
+      var chats = Object.assign({}, self.state.chats); chats[key] = d;
+      var st = { chats: chats, online: true };
+      // the session names the page once it has built it
+      if (d.title && self.state.pages.some(function (p) { return p.key === key && p.title !== d.title; })) {
+        st.pages = self.state.pages.map(function (p) { return p.key === key ? Object.assign({}, p, { title: d.title, kind: 'live' }) : p; });
+      }
+      self.setState(st);
+      if (!prev || prev.messages.length !== d.messages.length || prev.busy !== d.busy || prev.prompt !== d.prompt) self.toBottom();
+    }, function (e) { if (self.state.online) self.setState({ online: false }); throw e; });
+  }
+  // Saved dashboard data for a page; v picks an older saved version.
+  loadPage(key, v) {
+    var self = this;
+    return this.api('GET', '/api/pages/' + key + '/page' + (v ? '?v=' + v : '')).then(function (d) {
+      if (!d.count) return;
+      var docs = Object.assign({}, self.state.docs); docs[key] = d;
+      self.setState({ docs: docs });
+    }).catch(function () {});
+  }
+  ago(iso) {
+    var m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+    if (!(m >= 1)) return 'just now';
+    return m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago';
+  }
+  // Draw the page's Markdown into #lab-dash once React has put it on screen; skipped when nothing changed
+  // or while the user is in the middle of editing a part.
+  paint(key, saved, editing) {
+    var self = this;
+    setTimeout(function () {
+      var root = document.getElementById('lab-dash');
+      if (!root || !window.LabMd || self.state.screen !== key) return;
+      var sig = key + '|' + saved.v + '/' + saved.count + '/' + saved.at + '|' + (editing ? editing.start + '-' + editing.end : '') + '|' + (saved.comments || []).map(function (c) { return c.id + (c.sent ? 's' : ''); }).join(',');
+      if (root.getAttribute('data-sig') === sig && root.firstChild) return;
+      if (window.LabMd.busy() && root.firstChild) return;
+      root.setAttribute('data-sig', sig);
+      window.LabMd.render(root, { md: saved.md, v: saved.v, count: saved.count, when: self.ago(saved.at), source: saved.source, editing: editing, comments: saved.v === saved.count ? saved.comments : [] }, {
+        version: function (n) { self.loadPage(key, n); },
+        edit: function (body) { return self.changePart(key, 'edit', body); },
+        ask: function (body) { return self.changePart(key, 'ask', body); },
+        mention: function (ref) { self.addMention(key, ref); },
+        comment: function (body) { return self.commentCall(key, '', body); },
+        commentAction: function (id, body) { return self.commentCall(key, id, body); }
+      });
+    }, 0);
+  }
+  // Comments pinned to a part of the page; "send" also posts them to the page's Lab chat.
+  commentCall(key, id, body) {
+    var self = this;
+    return fetch('/api/pages/' + key + '/comments' + (id ? '/' + id : ''), { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'HTTP ' + r.status); return d; }); })
+      .then(function (d) {
+        self.loadPage(key);
+        if (body.send) self.poll(key).catch(function () {});
+        return d;
+      });
+  }
+  // Mentions: "@[label]" text in the chat box that points at exact lines of the page.
+  addMention(key, ref) {
+    var refs = (this._refs = this._refs || {});
+    var list = refs[key] = (refs[key] || []).filter(function (r) { return r.label !== ref.label || r.start === ref.start; });
+    var label = ref.label, n = 2;
+    while (list.some(function (r) { return r.label === label && r.start !== ref.start; })) label = ref.label + ' #' + n++;
+    ref.label = label;
+    if (!list.some(function (r) { return r.label === label; })) list.push(ref);
+    var d = this.state.draft || '';
+    var tag = '@[' + label + '] ';
+    this.setState({ draft: d + (d && !/\s$/.test(d) ? ' ' : '') + tag });
+    setTimeout(function () { var i = document.getElementById('lab-ask'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 60);
+  }
+  pickPart(key) {
+    var self = this;
+    if (!window.LabMd) return;
+    var was = this.state.chatOpen;
+    this.setState({ chatOpen: false });
+    setTimeout(function () {
+      var back = function () { if (was) self.setState({ chatOpen: true }); };
+      var ok = window.LabMd.pick(function (ref, pt) { window.LabMd.compose(ref, pt); }, back);
+      if (!ok) back();
+    }, 80);
+  }
+  // Edit one selected part by hand, or send it to the page's session to rewrite.
+  changePart(key, kind, body) {
+    var self = this;
+    var saved = this.state.docs[key];
+    body.v = saved ? saved.count : 0;
+    return fetch('/api/pages/' + key + '/' + kind, { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'HTTP ' + r.status); return d; }); })
+      .then(function (d) {
+        if (kind === 'edit') return self.loadPage(key).then(function () { return d; });
+        return self.poll(key).then(function () { self.toBottom(); return d; }, function () { return d; });
+      });
+  }
+  plain(t) { return String(t || '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1'); }
+  toBottom() {
+    setTimeout(function () { var el = document.getElementById('lab-scroll'); if (el) el.scrollTop = el.scrollHeight; }, 60);
+  }
+  greet(key, page) {
+    if (key === 'arch') return 'This chat belongs to Architecture. It runs in its own tmux session. Ask me how the code fits together or to change the design.';
+    if (key === 'details') return 'This chat belongs to Details. It runs in its own tmux session. Ask about dependencies, commits or languages.';
+    if (page && page.kind === 'blank') return 'New blank page with its own new session. Tell me what it should show and I’ll build it from the code.';
+    return 'This chat belongs to “' + ((page && page.title) || 'this page') + '”. Ask me to change what it shows.';
+  }
+  pageOf(key) {
+    var found = null;
+    this.state.pages.forEach(function (p) { if (p.key === key) found = p; });
+    return found;
+  }
+  titleFrom(text) {
+    var t = text.replace(/^\s*(please\s+)?((create|make|add|build)\s+(a\s+|an\s+|new\s+)*page\s*(for|of|on|about|showing|with)?|show(\s+me)?(\s+all)?)\s*/i, '').trim();
+    if (!t) t = 'New page';
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+    return t.length > 28 ? t.slice(0, 27) + '…' : t;
+  }
+  // Type the message into this page's tmux session.
+  sendTo(key, text, title) {
+    var self = this;
+    var cur = this.state.chats[key] || { messages: [], busy: false, prompt: null };
+    var chats = Object.assign({}, this.state.chats);
+    chats[key] = Object.assign({}, cur, { messages: cur.messages.concat([{ from: 'me', text: text }]), busy: true, status: 'Sending to tmux…' });
+    this._local = { key: key, count: chats[key].messages.length, at: Date.now() };
+    var st = { chats: chats, draft: '' };
+    if (title) st.pages = this.state.pages.map(function (p) { return p.key === key ? Object.assign({}, p, { title: title, kind: 'live' }) : p; });
+    this.setState(st);
+    this.toBottom();
+    var refs = ((this._refs || {})[key] || []).filter(function (r) { return text.indexOf('@[' + r.label + ']') >= 0; });
+    if (this._refs) delete this._refs[key];
+    return this.api('POST', '/api/pages/' + key + '/send', { text: text, title: title || undefined, refs: refs })
+      .catch(function () { self._local = null; self.setState({ online: false }); });
+  }
+  deletePage(key) {
+    var self = this;
+    var builtin = key === 'arch' || key === 'details';
+    var page = builtin ? { title: key === 'arch' ? 'Architecture' : 'Details' } : this.pageOf(key);
+    if (!page) return;
+    var why = builtin ? 'Its page and chat session will be removed. You can bring it back, fresh, with the “+ ' + page.title + '” button next to New page.'
+      : 'Its page and chat session will be removed from Lab. A copy of its files is kept in lab/data/pages/trash.';
+    this.confirmBox((builtin ? 'Remove “' : 'Delete “') + page.title + '”?', why, builtin ? 'Remove' : 'Delete').then(function (yes) {
+      if (yes) self.doDelete(key);
+    });
+  }
+  startRename(key, label) {
+    this.setState({ renaming: key, renameDraft: label });
+    setTimeout(function () { var i = document.getElementById('lab-rename'); if (i) { i.focus(); i.select(); } }, 40);
+  }
+  saveRename() {
+    var self = this, key = this.state.renaming;
+    if (!key) return;
+    var title = String(this.state.renameDraft || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    this.setState({ renaming: null });
+    var old = key === 'arch' || key === 'details' ? (this.state.names || {})[key] : (this.pageOf(key) || {}).title;
+    if (!title || title === old) return;
+    var names = Object.assign({}, this.state.names || {});
+    if (key === 'arch' || key === 'details') names[key] = title;
+    this.setState({ names: names, pages: this.state.pages.map(function (p) { return p.key === key ? Object.assign({}, p, { title: title }) : p; }) });
+    this.api('POST', '/api/pages/' + key + '/rename', { title: title }).catch(function () {});
+  }
+  firstVisible(hidden, pages) {
+    if (!hidden.arch) return 'arch';
+    if (!hidden.details) return 'details';
+    return pages.length ? pages[0].key : 'arch';
+  }
+  restorePage(key) {
+    var self = this;
+    this.api('POST', '/api/pages/' + key + '/restore', {}).then(function () {
+      var hidden = Object.assign({}, self.state.hidden || {}); delete hidden[key];
+      var names = Object.assign({}, self.state.names || {}); delete names[key];
+      self.setState({ hidden: hidden, names: names, screen: key });
+      if (key === 'details') self.loadDetails();
+    }).catch(function () {});
+  }
+  // Lab's own confirm box: the browser's built-in confirm() can be silently blocked.
+  confirmBox(title, text, okLabel) {
+    return new Promise(function (resolve) {
+      var old = document.getElementById('lab-confirm'); if (old) old.remove();
+      var wrap = document.createElement('div');
+      wrap.id = 'lab-confirm';
+      wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-labelledby', 'lab-confirm-title');
+      wrap.style.cssText = 'position:fixed;inset:0;z-index:100;background:rgba(21,22,26,.35);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,sans-serif';
+      var box = document.createElement('div');
+      box.style.cssText = 'background:#fff;border-radius:18px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(21,22,26,.3);display:flex;flex-direction:column;gap:10px;color:#15161A';
+      var h = document.createElement('h3'); h.id = 'lab-confirm-title'; h.textContent = title;
+      h.style.cssText = "margin:0;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;overflow-wrap:anywhere";
+      var p = document.createElement('p'); p.textContent = text; p.style.cssText = 'margin:0;font-size:14px;line-height:1.5;color:#5E6068';
+      var row = document.createElement('div'); row.style.cssText = 'display:flex;justify-content:flex-end;gap:8px;margin-top:6px';
+      function mk(label, primary) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+        b.style.cssText = 'height:40px;padding:0 16px;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;' + (primary ? 'border:none;background:#B4470A;color:#fff' : 'border:1px solid #D6D3CA;background:#fff;color:#15161A');
+        return b;
+      }
+      var cancel = mk('Cancel', false), ok = mk(okLabel || 'OK', true);
+      function done(v) { document.removeEventListener('keydown', onKey, true); wrap.remove(); resolve(v); }
+      function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); done(false); } }
+      cancel.onclick = function () { done(false); };
+      ok.onclick = function () { done(true); };
+      wrap.onclick = function (e) { if (e.target === wrap) done(false); };
+      document.addEventListener('keydown', onKey, true);
+      row.appendChild(cancel); row.appendChild(ok);
+      box.appendChild(h); box.appendChild(p); box.appendChild(row); wrap.appendChild(box);
+      document.body.appendChild(wrap);
+      setTimeout(function () { cancel.focus(); }, 30);
+    });
+  }
+  doDelete(key) {
+    var self = this;
+    this.api('DELETE', '/api/pages/' + key).then(function () {
+      var chats = Object.assign({}, self.state.chats); delete chats[key];
+      var docs = Object.assign({}, self.state.docs); delete docs[key];
+      var hidden = Object.assign({}, self.state.hidden || {});
+      if (key === 'arch' || key === 'details') hidden[key] = true;
+      var pages = self.state.pages.filter(function (p) { return p.key !== key; });
+      var here = self.state.screen === key;
+      self.setState({ pages: pages, hidden: hidden, chats: chats, docs: docs, screen: here ? self.firstVisible(hidden, pages) : self.state.screen, draft: here ? '' : self.state.draft });
+    }).catch(function () { self.confirmBox('Could not delete the page', 'Lab could not reach its server. Check the connection and try again.', 'OK'); });
+  }
+  createPage() {
+    var self = this;
+    return this.api('POST', '/api/pages').then(function (p) {
+      self.setState({ pages: self.state.pages.concat([p]), screen: p.key, draft: '', online: true });
+      return p;
+    }).catch(function () { self.setState({ online: false }); return null; });
+  }
+  handle(text) {
+    var self = this;
+    text = (text || '').trim();
+    if (!text) return;
+    var key = this.state.screen;
+    var page = this.pageOf(key);
+    if (page && page.kind === 'blank') return this.sendTo(key, text, this.titleFrom(text));
+    if (/^\s*(please\s+)?(create|make|build|new)\b.*\bpage\b/i.test(text)) {
+      // asking for a page from another chat: new page, new session, and the request goes there
+      this.setState({ draft: '' });
+      return this.createPage().then(function (p) { if (p) self.sendTo(p.key, text, self.titleFrom(text)); });
+    }
+    return this.sendTo(key, text);
+  }
+  pressKey(key, which) {
+    var self = this;
+    this.api('POST', '/api/pages/' + key + '/key', { key: which }).then(function () { return self.poll(key); }).catch(function () {});
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var accent = this.props.accent ?? '#2F5BFF';
+    function go(scr) { self.setState({ screen: scr, draft: '' }); if (self.state.docs[scr] && self.state.docs[scr].v !== self.state.docs[scr].count) self.loadPage(scr); if (scr === 'details') self.loadDetails(); self.poll(scr).catch(function () {}); self.toBottom(); }
+    var page = this.pageOf(s.screen);
+    var titles = Object.assign({ arch: 'Architecture', details: 'Details' }, s.names || {});
+    var pageTitle = page ? page.title : (titles[s.screen] || 'Architecture');
+    var hid = s.hidden || {};
+    var tabList = [{ key: 'arch', label: titles.arch }, { key: 'details', label: titles.details }]
+      .filter(function (t) { return !hid[t.key]; })
+      .concat(s.pages.map(function (p) { return { key: p.key, label: p.title }; }));
+    var onlyOne = tabList.length <= 1;
+    var chat = s.chats[s.screen] || { messages: [], busy: false, prompt: null, status: '' };
+    var sugg;
+    if (s.screen === 'arch') sugg = ['Map the architecture', 'How does data flow through it?', 'Create a page of API endpoints'];
+    else if (s.screen === 'details') sugg = ['Which dependencies need updating?', 'Summarise recent changes', 'Create a page for test coverage'];
+    else if (page && page.kind === 'blank') sugg = ['Show all API endpoints', 'Show test coverage', 'Show open TODOs'];
+    else sugg = ['Update this page', 'Add more detail', 'Create a page for test coverage'];
+
+    var key = s.screen;
+    var blank = { isBot: false, isMe: false, isPrompt: false, text: '', showImplement: false, hasGo: false, actionLabel: '', act: null, yes: null, no: null };
+    function row(o) { return Object.assign({}, blank, o); }
+    var msgs = [row({ isBot: true, text: this.greet(key, page) })];
+    chat.messages.forEach(function (m) { msgs.push(row({ isBot: m.from === 'bot', isMe: m.from === 'me', text: m.from === 'bot' ? self.plain(m.text) : m.text })); });
+    if (chat.prompt) {
+      msgs.push(row({ isPrompt: true, text: 'The session is asking in its terminal:\n' + chat.prompt,
+        yes: function () { self.pressKey(key, 'yes'); }, no: function () { self.pressKey(key, 'no'); } }));
+    } else if (chat.busy) {
+      msgs.push(row({ isBot: true, text: chat.status || 'Working…', hasGo: true, actionLabel: 'Stop', act: function () { self.pressKey(key, 'stop'); } }));
+    }
+    if (!s.online) msgs.push(row({ isBot: true, text: 'Can’t reach the Lab bridge. Start it with: node lab/server.mjs' }));
+
+    var lastBot = '';
+    chat.messages.forEach(function (m) { if (m.from === 'bot') lastBot = m.text; });
+    var saved = s.screen === 'details' ? null : (s.docs[key] || null);
+    if (saved && !saved.md) saved = null;
+    var isLive = s.screen === 'arch' ? (!!saved || !!lastBot || chat.busy) : (!!page && page.kind !== 'blank');
+    var hasDash = isLive && !!saved;
+    if (hasDash) this.paint(key, saved, chat.editing || null);
+    var d = s.details || { files: '…', lines: '…', tests: '…', languages: [], deps: [], changes: [], changesFromGit: false };
+    function big(n) { return typeof n !== 'number' ? n : n >= 10000 ? (n / 1000).toFixed(1) + 'k' : String(n); }
+    return {
+      accent: accent,
+      repoName: s.repo,
+      branch: s.branch,
+      showBuild: s.screen === 'arch' && !saved && !lastBot && !chat.busy,
+      build: function () { self.handle('Map the architecture of this codebase: the main parts, what each does, and how they connect.'); },
+      dFiles: big(d.files), dLines: big(d.lines), dTests: big(d.tests),
+      dLangs: d.languages.map(function (l) { return { width: l.pct + '%', color: l.color, label: l.name + ' ' + l.pct + '%' }; }),
+      dDeps: d.deps, dNoDeps: !!s.details && d.deps.length === 0,
+      dChanges: d.changes.map(function (c) { return { id: c.id, hasId: !!c.id, text: c.text, when: c.when }; }),
+      dChangesTitle: d.changesFromGit ? 'RECENT COMMITS' : 'RECENTLY EDITED FILES',
+      isDetails: s.screen === 'details',
+      isGeneric: isLive && !hasDash,
+      hasDash: hasDash,
+      isBlank: !!page && page.kind === 'blank',
+      pageBody: (chat.busy ? 'Lab is reading the repo and writing this page…' : lastBot ? 'This page has no saved Markdown yet. Ask Lab to “Update this page” and it will write one.' : 'Nothing here yet. Tell Lab what this page should show in the chat below.'),
+      pageBodyColor: '#5E6068',
+      pageTitle: hasDash ? '' : pageTitle,
+      tmuxName: 'tmux · lab-' + key,
+      tabs: tabList.map(function (t) {
+        var on = t.key === s.screen;
+        var custom = !onlyOne;
+        var renaming = s.renaming === t.key;
+        return { label: t.label, bg: on ? '#15161A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#15161A', border: renaming ? '#2F5BFF' : on ? '#15161A' : '#E3E1DA',
+          go: function () { if (on) self.startRename(t.key, t.label); else go(t.key); },
+          rename: function () { self.startRename(t.key, t.label); },
+          isRenaming: renaming, notRenaming: !renaming, hint: on ? 'Click to rename' : 'Double-click to rename',
+          canDelete: custom, padRight: custom ? '6px' : '14px', xBg: on ? 'rgba(255,255,255,0.12)' : '#F3F2EE',
+          delLabel: 'Delete page “' + t.label + '”', del: function () { self.deletePage(t.key); } };
+      }),
+      chatOpen: s.chatOpen || !!chat.prompt,
+      chatOpenStr: s.chatOpen ? 'true' : 'false',
+      toggleHistory: function () { var o = !self.state.chatOpen; self.setState({ chatOpen: o }); if (o) self.toBottom(); },
+      historyLabel: s.chatOpen ? 'Hide chat history' : 'Show chat history',
+      historyShort: s.chatOpen ? 'Hide' : 'Chat',
+      historyBg: s.chatOpen ? '#15161A' : '#FFFFFF', historyFg: s.chatOpen ? '#FFFFFF' : '#15161A', historyBorder: s.chatOpen ? '#15161A' : '#D6D3CA',
+      showPeek: !s.chatOpen && !chat.prompt && (chat.busy || !!lastBot),
+      peekText: chat.busy ? (chat.status || 'Lab is working…') : 'Lab: ' + self.plain(lastBot).replace(/\s+/g, ' '),
+      peekDot: chat.busy ? '#FF7A1A' : '#1F7A4D',
+      canDelete: !onlyOne,
+      renameDraft: s.renameDraft || '',
+      renameWidth: Math.max(90, Math.min(260, ((s.renameDraft || '').length + 2) * 7.5)) + 'px',
+      onRenameDraft: function (e) { self.setState({ renameDraft: e.target.value }); },
+      onRenameKey: function (e) {
+        if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); self.saveRename(); }
+        if (e.key === 'Escape') { e.preventDefault(); self.setState({ renaming: null }); }
+      },
+      saveRename: function () { self.saveRename(); },
+      restoreTabs: ['arch', 'details'].filter(function (k) { return hid[k]; }).map(function (k) {
+        return { label: titles[k], go: function () { self.restorePage(k); } };
+      }),
+      canPick: hasDash && !!saved && saved.v === saved.count,
+      pickPart: function () { self.pickPart(key); },
+      deletePage: function () { self.deletePage(key); },
+      expand: function () { if (!self.state.chatOpen) { self.setState({ chatOpen: true }); self.toBottom(); } },
+      collapse: function () { self.setState({ chatOpen: false }); },
+      newPage: function () { self.createPage(); },
+      editPage: function () { self.setState({ chatOpen: true }); self.toBottom(); },
+      implement: function () {},
+      discard: function () {},
+      draft: s.draft,
+      onDraft: function (e) { self.setState({ draft: e.target.value }); },
+      onKey: function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); self.handle(e.target.value); } },
+      send: function () { self.handle(self.state.draft); },
+      suggestions: sugg.map(function (t) { return { text: t, send: function () { self.handle(t); } }; }),
+      msgs: msgs
+    };
+  }
+}
+</script>
+
+
+</body></html>

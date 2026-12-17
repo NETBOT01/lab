@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#F3F2EE;color:#15161A;font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background-image:radial-gradient(#D9D6CC 1px,transparent 1px);background-size:14px 14px}
+form{width:min(340px,calc(100vw - 40px));background:#fff;border:1px solid #E3E1DA;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 24px rgba(21,22,26,.08)}
+.logo{width:44px;height:44px;border-radius:12px;background:#15161A;display:flex;align-items:center;justify-content:center}
+h1{margin:0;font-size:22px}
+p{margin:0;color:#5E6068;font-size:14px}
+input{height:56px;border-radius:14px;border:1px solid #D6D3CA;background:#F7F6F2;padding:0 16px;font:600 24px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-align:center;width:100%;outline-color:#2F5BFF}
+button{height:52px;border-radius:26px;border:0;background:#2F5BFF;color:#fff;font:600 16px/1 inherit;cursor:pointer}
+button:disabled{opacity:.5}
+#msg{min-height:20px;color:#B4470A;font-size:14px}
+</style>
+</head><body>
+<form id="f" autocomplete="off">
+  <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></svg></div>
+  <h1>Lab is private</h1>
+  <p>Enter the 8-digit code to open it.</p>
+  <label for="code" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Entry code</label>
+  <input id="code" name="code" inputmode="numeric" pattern="[0-9 ]*" maxlength="9" autocomplete="one-time-code" autofocus placeholder="0000 0000">
+  <button id="go" type="submit">Open Lab</button>
+  <div id="msg" role="alert"></div>
+</form>
+<script>
+var f = document.getElementById('f'), code = document.getElementById('code'), msg = document.getElementById('msg'), go = document.getElementById('go');
+f.addEventListener('submit', function (e) {
+  e.preventDefault();
+  go.disabled = true; msg.textContent = '';
+  fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: code.value }) })
+    .then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }); })
+    .then(function (x) {
+      if (x.status === 200) { location.reload(); return; }
+      go.disabled = false; code.value = ''; code.focus();
+      msg.textContent = x.status === 429 ? 'Too many wrong codes. Try again in ' + Math.ceil(x.d.wait / 60) + ' min.' : 'Wrong code.';
+    })
+    .catch(function () { go.disabled = false; msg.textContent = 'Can’t reach Lab.'; });
+});
+</script>
+</body></html>
